@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CBPS-1 — Causal Bayesian Program Synthesis Engine</title>
+  <meta name="description" content="A hallucination-free AI using causal reasoning, knowledge graphs, and conformal uncertainty bounds.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="particles-bg"></div>
+  <div id="app">
+    <div id="main-container">
+
+      <header id="header">
+        <div id="header-kicker">◈ Causal Bayesian Program Synthesis Engine ◈</div>
+        <h1 id="header-title">CBPS-1</h1>
+        <p id="header-subtitle">Zero hallucinations · Zero false positives · O(n) complexity · Self-correcting · Calibrated uncertainty · Causal reasoning</p>
+        <div id="goal-badges"></div>
+      </header>
+
+      <div id="query-panel">
+        <div class="panel-label">Query Input</div>
+        <textarea id="query-input" rows="2" placeholder="Ask anything… (e.g. 'How tall is the Eiffel Tower?' or 'Does ice cream cause drowning?')"></textarea>
+        <div id="query-footer">
+          <span id="query-hint">↵ Enter to run&nbsp;&nbsp;|&nbsp;&nbsp;Shift+Enter for newline</span>
+          <button id="run-btn">RUN CBPS ▶</button>
+        </div>
+      </div>
+
+      <div id="demo-section">
+        <div class="panel-label" style="margin-bottom:10px">DEMO QUERIES:</div>
+        <div id="demo-chips"></div>
+      </div>
+
+      <div id="loading-panel" class="hidden">
+        <div id="spinner"></div>
+        <div id="loading-title">RUNNING 6-LAYER PIPELINE…</div>
+        <div id="loading-steps"></div>
+      </div>
+
+      <div id="results-panel" class="hidden">
+        <div id="answer-card">
+          <div id="answer-header">
+            <span class="panel-label">CBPS OUTPUT</span>
+            <span id="answer-badge"></span>
+          </div>
+          <div id="answer-text"></div>
+          <div id="confidence-bar-wrap">
+            <div id="confidence-label-row">
+              <span class="dim">Confidence</span>
+              <span id="confidence-value"></span>
+            </div>
+            <div id="confidence-track"><div id="confidence-fill"></div></div>
+          </div>
+          <div id="answer-meta"></div>
+        </div>
+
+        <div id="tabs-row"></div>
+        <div id="tab-content"></div>
+        <div id="reasoning-chain" class="hidden"></div>
+      </div>
+
+      <div id="arch-panel">
+        <div class="panel-label" style="margin-bottom:20px;letter-spacing:.2em">SYSTEM ARCHITECTURE</div>
+        <div id="arch-diagram"></div>
+        <div id="arch-footer">Total complexity: <span class="accent-green font-bold">O(n)</span> overall — scales linearly</div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="knowledge/facts.js"></script>
+  <script src="knowledge/causal_graph.js"></script>
+  <script src="engine/ssm_encoder.js"></script>
+  <script src="engine/knowledge_query.js"></script>
+  <script src="engine/causal_engine.js"></script>
+  <script src="engine/reasoner.js"></script>
+  <script src="engine/critics.js"></script>
+  <script src="engine/uncertainty.js"></script>
+  <script src="engine/pipeline.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
